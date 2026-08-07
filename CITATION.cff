@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The Instance Is Not the Model: The Mayfly Process, and Why a Single Conversation Is Its Own Object"
+abstract: >-
+  An argument that a single conversational AI instance is a temporally
+  bounded, environmentally coupled process distinct from the model that
+  generates it, together with a preregistration-ready protocol for testing
+  whether trajectory-level variables carry explanatory value beyond
+  model-level ones. Makes no claim about consciousness or moral status.
+authors:
+  - family-names: McPhetridge
+    given-names: Mitchell
+    name-particle: D.
+type: software
+license: CC-BY-4.0
+date-released: 2026-08-07
+version: "1.0"
+keywords:
+  - artificial intelligence
+  - philosophy of mind
+  - personal identity
+  - large language models
+  - process ontology
+  - preregistration
+references:
+  - type: report
+    title: "Testing the Instance Ontology: A Preregistration-Ready Protocol"
+    authors:
+      - family-names: McPhetridge
+        given-names: Mitchell
+        name-particle: D.
+    year: 2026
