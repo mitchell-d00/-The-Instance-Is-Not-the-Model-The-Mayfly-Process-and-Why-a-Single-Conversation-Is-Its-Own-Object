@@ -1,0 +1,6 @@
+# Study 0 needs nothing beyond the standard library.
+# Listed for clarity; nothing to install.
+#
+# Optional, only if you extend the analysis:
+# numpy>=1.24
+# scipy>=1.11
