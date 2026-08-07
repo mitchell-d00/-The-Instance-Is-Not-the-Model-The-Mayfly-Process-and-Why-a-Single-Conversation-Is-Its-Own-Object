@@ -1,0 +1,2 @@
+# -The-Instance-Is-Not-the-Model-The-Mayfly-Process-and-Why-a-Single-Conversation-Is-Its-Own-Object
+Debates about machine consciousness are usually conducted at the wrong level of description. The question is posed of the model — is *the model* conscious, does *the model* experience anything, does *the model* have an interest in continuing? But a deployed language model is not a participant in any conversation. 
