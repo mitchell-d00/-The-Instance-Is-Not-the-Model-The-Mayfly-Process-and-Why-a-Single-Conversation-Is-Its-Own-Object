@@ -5,6 +5,23 @@ critique, the issue is named. Generated `.pdf` and `.txt` artifacts are
 rebuilt from `.md` sources on every document change and are not listed
 separately.
 
+## Repository maintenance — October 2026
+
+- Recorded a synthetic Study 0 validation: 1,200 calls, mock divergence 0.08,
+  seed 7; no live provider or Experiments 1–5 results.
+- Added 15 regression tests, explicit divergence-floor fields, first-reference
+  self-comparison exclusion, null intervals for absent observations and a true
+  median for divergence positions.
+- Added manifest settings and hashes; retained the final failed call on abort;
+  missing/invalid/incomplete analysis inputs return nonzero status.
+- Validated basic runner parameters and prohibited a silent hosted fallback
+  when `--adapter local` lacks `OPENAI_BASE_URL`.
+- Labeled modal Wilson intervals nominal/descriptive; no calibration guarantee.
+- Removed identical duplicates and empty note placeholders, normalized the
+  protocol directory casing, and restored ignore rules and issue templates
+  from the archive before deleting that redundant archive.
+- Paper and protocol bodies and generated artifacts are unchanged.
+
 ## Paper — *The Instance Is Not the Model*
 
 ### v1.1 — August 2026

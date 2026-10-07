@@ -20,9 +20,9 @@ It then does the thing that arguments of this kind usually don't: it specifies w
 | [`paper/`](paper/) | *The Instance Is Not the Model* — the argument, 13 pages |
 | [`protocol/`](protocol/) | *Testing the Instance Ontology* — experimental protocol v2.0, 16 pages |
 | [`code/`](code/) | Runnable implementation of Study 0, the cheapest and first stage |
-| [`results/`](results/) | Empty. Where run outputs go. See the README there for the expected format. |
+| [`results/`](results/) | Recorded offline Study 0 example and summary; no live-provider data. |
 
-Each document is provided as `.md`, `.pdf`, and `.txt`.
+The paper and protocol are provided as `.md`, `.pdf`, and `.txt`. Supporting maintenance documentation is Markdown.
 
 ---
 
@@ -68,6 +68,25 @@ python analyze_floor.py ../results/floor_mock.jsonl
 The `mock` adapter runs offline with configurable nondeterminism, so you can verify the harness before spending money. See [`code/README.md`](code/README.md) for real providers.
 
 ---
+
+## Offline validation and cleanup
+
+Study 0 completed **1,200 mock calls** (300 per prompt) with no errors, using
+mock divergence 0.08 and seed 7. All **15 regression tests passed**. These
+check the runner and analysis; they do not measure a live endpoint or test
+the instance ontology. See [VALIDATION.md](VALIDATION.md) for exact outputs,
+changes, commands and remaining methodological limits.
+
+The canonical implementation is in `code/`. Duplicate root scripts and an
+identical contributing file were removed, empty note placeholders were cleaned
+up, protocol links now match the directory casing, and issue templates were
+restored from the bundled archive. The redundant archive was removed only
+after verifying that all its contents were retained or restored. No paper or
+protocol content was revised.
+
+```bash
+python3 -m unittest discover -s tests -v
+```
 
 ## How to engage
 

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import random
 import urllib.error
@@ -48,6 +49,8 @@ class MockAdapter(BaseAdapter):
     """
 
     def __init__(self, divergence_rate: float = 0.05, seed: int | None = None):
+        if not math.isfinite(divergence_rate) or not 0 <= divergence_rate <= 1:
+            raise AdapterError("mock divergence must be finite and between 0 and 1")
         self.divergence_rate = divergence_rate
         self.label = f"mock/deterministic-sim-d{divergence_rate}"
         self._rng = random.Random(seed)
@@ -102,8 +105,16 @@ class HTTPJSONAdapter(BaseAdapter):
         except urllib.error.HTTPError as e:
             raise AdapterError(f"HTTP {e.code}: {e.read().decode()[:400]}")
         except urllib.error.URLError as e:
-            raise AdapterError(f"network error: {e}")
-        return self.extract(payload)
+            raise AdapterError(f"network error: {e}") from e
+        except (OSError, ValueError) as e:
+            raise AdapterError(f"invalid response or transport failure: {type(e).__name__}") from e
+        try:
+            text = self.extract(payload)
+            if not isinstance(text, str) or not text.strip():
+                raise ValueError("no nonempty text output")
+            return text
+        except (KeyError, IndexError, TypeError, ValueError, AttributeError) as e:
+            raise AdapterError(f"unusable provider response: {type(e).__name__}") from e
 
 
 class AnthropicAdapter(HTTPJSONAdapter):
@@ -138,8 +149,9 @@ class OpenAICompatAdapter(HTTPJSONAdapter):
     Override `url` via OPENAI_BASE_URL to point at a local server (vLLM,
     llama.cpp, Ollama's compat endpoint). The locally hosted, fixed-batch
     condition described in protocol §5.2 step 5 is the one that should
-    approach exact reproducibility; residual divergence there indicates a
-    harness bug rather than provider behaviour.
+    approach exact reproducibility. Residual divergence needs separate
+    diagnosis of the controller and serving stack; this adapter cannot
+    determine its cause.
     """
 
     api_key_env = "OPENAI_API_KEY"
@@ -178,10 +190,12 @@ def build(name: str, model: str | None, **kw) -> BaseAdapter:
             divergence_rate=kw.get("mock_divergence", 0.05),
             seed=kw.get("seed"),
         )
-    if not model:
+    if not model or not model.strip():
         raise AdapterError(f"--model is required for adapter '{name}'")
     if name == "anthropic":
         return AnthropicAdapter(model)
+    if name == "local" and not os.environ.get("OPENAI_BASE_URL"):
+        raise AdapterError("local requires an explicit OPENAI_BASE_URL; refusing the hosted default")
     if name in ("openai", "openai-compat", "local"):
         return OpenAICompatAdapter(model)
     raise AdapterError(f"unknown adapter '{name}'")

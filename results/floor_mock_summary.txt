@@ -1,0 +1,23 @@
+
+=== example_floor_mock.jsonl ===
+
+  model      mock/deterministic-sim-d0.08
+  adapter    mock
+  started    2026-10-07T22:25:42.669999+00:00
+
+  band       prompt                 n  1st-ref   modal    95% CI (modal)  uniq  div@
+  ----------------------------------------------------------------------------------
+  generation generation_heavy     300    0.923   0.923     [0.888,0.948]    24     5
+  long       long_context         300    0.920   0.920     [0.884,0.946]    25   4.5
+  short      short_arith          300    0.886   0.887     [0.846,0.918]    35   6.0
+  short      short_factual        300    0.906   0.907     [0.868,0.935]    29   8.0
+
+  FLOOR BY BAND (modal reference)
+    generation   match=0.9233 divergence=0.0767 nominal 95% CI (match) [0.8876, 0.9484] n=300 errors=0
+    long         match=0.9200 divergence=0.0800 nominal 95% CI (match) [0.8837, 0.9457] n=300 errors=0
+    short        match=0.8967 divergence=0.1033 nominal 95% CI (match) [0.8697, 0.9186] n=600 errors=0
+
+  Report these with any divergence result from Experiments 1-5.
+  Compare divergence with floor_divergence, not floor_exact_match.
+  Modal Wilson intervals are nominal descriptive intervals: the modal category is selected from these same data; pooled bands may mix prompt probabilities.
+  Mock outputs verify the harness only; no live endpoint or ontology claim is tested.

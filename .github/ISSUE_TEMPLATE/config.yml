@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the paper first
+    url: https://github.com/USER/instance-ontology/blob/main/paper/instance-is-not-the-model.md
+    about: The argument, 13 pages. Most objections are addressed in §3.
+  - name: Read the protocol
+    url: https://github.com/USER/instance-ontology/blob/main/protocol/instance-ontology-protocol.md
+    about: What measurements would show the claim is empty.

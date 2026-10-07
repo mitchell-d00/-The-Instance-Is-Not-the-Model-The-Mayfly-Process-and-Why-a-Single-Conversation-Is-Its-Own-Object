@@ -1,0 +1,72 @@
+name: Kill-condition challenge
+description: Argue that one of the stated kill conditions has already been met
+title: "[KILL] "
+labels: ["kill-condition", "high-priority"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the most valuable issue type in this repository.
+
+        Both documents commit to abandoning or revising the framework under
+        stated conditions. If you can show one has already fired, say so here.
+        You do not need to be polite about it.
+
+  - type: dropdown
+    id: which
+    attributes:
+      label: Which kill condition
+      options:
+        - "Paper §14 — Causal irrelevance of history"
+        - "Paper §14 — Behavioral indistinguishability of differing histories"
+        - "Paper §14 — Demonstrated continuity across reinitialization"
+        - "Paper §14 — Redundancy (instance adds nothing over model + prompt)"
+        - "Paper §14 — Boundary failure (individuation cannot be specified)"
+        - "Paper §14 — Truncation collapse (no continuous trajectory at all)"
+        - "Paper §14 — Predictive failure (§13 predictions come out null)"
+        - "Protocol §14 — Trajectory features give no out-of-sample advantage"
+        - "Protocol §14 — Deterministic forks diverge above the Study 0 floor"
+        - "Protocol §14 — Commitment resistance fully explained by recency/lexical repetition"
+        - "Protocol §14 — Fork depth has no stable relationship to similarity"
+        - "Protocol §14 — Silent truncation produces well-calibrated detection"
+        - "Protocol §14 — Truncated and fresh trajectories indistinguishable at chance"
+        - "Other / a kill condition that should exist but doesn't"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: basis
+    attributes:
+      label: Basis of the challenge
+      options:
+        - "Argument — the condition is met on the framework's own terms"
+        - "Existing literature — this has already been shown"
+        - "New measurement — I ran something"
+        - "Conceptual — the condition is unfalsifiable or ill-posed as written"
+    validations:
+      required: true
+
+  - type: textarea
+    id: case
+    attributes:
+      label: The case
+      description: What is the condition, and why has it been met? Be specific about which section and which claim.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Citations, data, code, logs, or the reasoning chain. If you ran something, include model version strings.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: What survives
+      description: >
+        Optional, but useful. If this condition fires, does the whole framework
+        fall or only one mechanism? The documents claim some conditions are
+        local and some are fatal — do you agree?

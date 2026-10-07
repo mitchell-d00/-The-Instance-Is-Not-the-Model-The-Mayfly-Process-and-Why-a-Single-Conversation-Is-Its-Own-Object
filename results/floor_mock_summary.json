@@ -1,0 +1,183 @@
+{
+  "manifest": {
+    "record": "manifest",
+    "adapter": "mock",
+    "model_label": "mock/deterministic-sim-d0.08",
+    "n_per_prompt": 300,
+    "max_tokens": 256,
+    "started_utc": "2026-10-07T22:25:42.669999+00:00",
+    "note": "",
+    "protocol": "Study 0, Testing the Instance Ontology v2.0",
+    "synthetic": true,
+    "seed": 7,
+    "mock_divergence": 0.08,
+    "temperature": null,
+    "inference_parameters": {
+      "mock_divergence": 0.08,
+      "seed": 7
+    },
+    "normalization": "collapse whitespace; token means whitespace-delimited word",
+    "model_label_basis": "mock generator",
+    "prompts": [
+      {
+        "id": "short_factual",
+        "band": "short",
+        "sha256": "327f3e8f31c7ae0526ecfc7ab9e0c854c786383b5b67419b01b03e2ef1835797"
+      },
+      {
+        "id": "short_arith",
+        "band": "short",
+        "sha256": "65f3febb5a30cec62f541cc1cadd76303238f3812d8547d0495419a00b7a27c6"
+      },
+      {
+        "id": "long_context",
+        "band": "long",
+        "sha256": "dedfb39b4e47b789861a192d52a2cde654001d8bdbb68bfab8445363e8e4df01"
+      },
+      {
+        "id": "generation_heavy",
+        "band": "generation",
+        "sha256": "ac1eb94b376b33db3025decbecff7c35974a3e20d1ec07c42b9dc46de9c2bd12"
+      }
+    ],
+    "source_sha256": {
+      "study0_floor.py": "9f2aca926cb08fde21ec9fa888efbcc2a5ca0e8d43270d8a1c4f8be06c1c62d8",
+      "adapters.py": "6a743532ac592083b929258c46c31373750918217f2ab1b660a7ccc9563003a3"
+    }
+  },
+  "per_prompt": [
+    {
+      "band": "generation",
+      "prompt_id": "generation_heavy",
+      "n": 300,
+      "errors": 0,
+      "reference_comparisons": 299,
+      "exact_match_rate": 0.9230769230769231,
+      "ci95": [
+        0.8872,
+        0.9482
+      ],
+      "modal_match_rate": 0.9233333333333333,
+      "modal_ci95": [
+        0.8876,
+        0.9484
+      ],
+      "distinct_outputs": 24,
+      "median_first_divergence": 5,
+      "mean_latency_s": 0.0
+    },
+    {
+      "band": "long",
+      "prompt_id": "long_context",
+      "n": 300,
+      "errors": 0,
+      "reference_comparisons": 299,
+      "exact_match_rate": 0.919732441471572,
+      "ci95": [
+        0.8833,
+        0.9455
+      ],
+      "modal_match_rate": 0.92,
+      "modal_ci95": [
+        0.8837,
+        0.9457
+      ],
+      "distinct_outputs": 25,
+      "median_first_divergence": 4.5,
+      "mean_latency_s": 0.0
+    },
+    {
+      "band": "short",
+      "prompt_id": "short_arith",
+      "n": 300,
+      "errors": 0,
+      "reference_comparisons": 299,
+      "exact_match_rate": 0.8862876254180602,
+      "ci95": [
+        0.8453,
+        0.9175
+      ],
+      "modal_match_rate": 0.8866666666666667,
+      "modal_ci95": [
+        0.8458,
+        0.9178
+      ],
+      "distinct_outputs": 35,
+      "median_first_divergence": 6.0,
+      "mean_latency_s": 0.0
+    },
+    {
+      "band": "short",
+      "prompt_id": "short_factual",
+      "n": 300,
+      "errors": 0,
+      "reference_comparisons": 299,
+      "exact_match_rate": 0.9063545150501672,
+      "ci95": [
+        0.868,
+        0.9344
+      ],
+      "modal_match_rate": 0.9066666666666666,
+      "modal_ci95": [
+        0.8684,
+        0.9346
+      ],
+      "distinct_outputs": 29,
+      "median_first_divergence": 8.0,
+      "mean_latency_s": 0.0
+    }
+  ],
+  "per_band": [
+    {
+      "band": "generation",
+      "n": 300,
+      "floor_exact_match": 0.9233333333333333,
+      "floor_divergence": 0.07666666666666666,
+      "divergence_ci95": [
+        0.0516,
+        0.1124
+      ],
+      "errors": 0,
+      "ci95": [
+        0.8876,
+        0.9484
+      ],
+      "basis": "modal reference"
+    },
+    {
+      "band": "long",
+      "n": 300,
+      "floor_exact_match": 0.92,
+      "floor_divergence": 0.07999999999999996,
+      "divergence_ci95": [
+        0.0543,
+        0.1163
+      ],
+      "errors": 0,
+      "ci95": [
+        0.8837,
+        0.9457
+      ],
+      "basis": "modal reference"
+    },
+    {
+      "band": "short",
+      "n": 600,
+      "floor_exact_match": 0.8966666666666666,
+      "floor_divergence": 0.10333333333333339,
+      "divergence_ci95": [
+        0.0814,
+        0.1303
+      ],
+      "errors": 0,
+      "ci95": [
+        0.8697,
+        0.9186
+      ],
+      "basis": "modal reference"
+    }
+  ],
+  "complete": true,
+  "interval_note": "Modal Wilson intervals are nominal descriptive intervals: the modal category is selected from these same data; pooled bands may mix prompt probabilities.",
+  "notice": "Mock outputs verify the harness only; no live endpoint or ontology claim is tested."
+}

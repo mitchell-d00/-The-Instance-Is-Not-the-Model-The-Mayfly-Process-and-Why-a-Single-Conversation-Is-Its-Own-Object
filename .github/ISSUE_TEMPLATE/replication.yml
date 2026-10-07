@@ -1,0 +1,77 @@
+name: Replication report
+description: You ran part of the protocol — report what happened, including nulls
+title: "[REP] "
+labels: ["replication", "data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Null results are wanted.** A repository that only accumulates
+        confirmations is not doing science. Failures are published with the
+        same prominence as successes.
+
+  - type: dropdown
+    id: stage
+    attributes:
+      label: What did you run
+      options:
+        - "Study 0 — nondeterminism floor"
+        - "Experiment 1 — exact fork (manipulation check)"
+        - "Experiment 2 — commitment entrenchment"
+        - "Experiment 3 — fork depth"
+        - "Experiment 4 — truncation / fresh reconstruction"
+        - "Experiment 5 — predictive redundancy"
+        - "Appendix A — minimal demonstration"
+        - "Something adjacent"
+    validations:
+      required: true
+
+  - type: input
+    id: models
+    attributes:
+      label: Exact model version strings
+      description: A result without a version string is not reproducible.
+      placeholder: "provider/model-name-YYYY-MM-DD, provider/other-model-vN"
+    validations:
+      required: true
+
+  - type: input
+    id: floor
+    attributes:
+      label: Study 0 floor used
+      description: If you ran anything other than Study 0, what floor are your divergence numbers measured against?
+      placeholder: "e.g. 0.94 exact-match at 300 reps, short-prompt band"
+
+  - type: textarea
+    id: deviations
+    attributes:
+      label: Deviations from the protocol
+      description: Sample sizes, skipped controls, substituted measures. Deviating is fine; hiding it isn't.
+    validations:
+      required: true
+
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: What happened. Include effect sizes and intervals where you have them.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: direction
+    attributes:
+      label: Direction
+      options:
+        - "Supports the prediction"
+        - "Null — no effect detected"
+        - "Contradicts the prediction"
+        - "Uninterpretable — control failed"
+    validations:
+      required: true
+
+  - type: input
+    id: data
+    attributes:
+      label: Link to data and code
+      description: Raw outputs, analysis scripts, anything that lets someone check you.

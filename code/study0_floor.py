@@ -33,6 +33,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import sys
 import time
 from pathlib import Path
@@ -91,6 +92,13 @@ def first_divergence(a: str, b: str) -> int:
 
 
 def run(args) -> int:
+    if (args.n < 1 or args.max_tokens < 1 or args.max_errors < 0
+            or not math.isfinite(args.sleep) or not math.isfinite(args.retry_sleep)
+            or args.sleep < 0 or args.retry_sleep < 0):
+        print("n/max-tokens must be positive; error limit and delays must be nonnegative", file=sys.stderr)
+        return 2
+    if args.n < 300:
+        print("warning: n < 300 is a smoke test, not a protocol floor", file=sys.stderr)
     try:
         ad = adapters.build(
             args.adapter,
@@ -115,6 +123,16 @@ def run(args) -> int:
     done = 0
     errors = 0
 
+    if isinstance(ad, adapters.HTTPJSONAdapter):
+        try:
+            request = ad.body("", args.max_tokens)
+        except (ValueError, TypeError) as exc:
+            print(f"invalid provider parameters: {exc}", file=sys.stderr)
+            return 2
+        parameters = {key: value for key, value in request.items() if key != "messages"}
+        parameters.setdefault("top_p", "provider default; not explicitly set")
+    else:
+        parameters = {"mock_divergence": args.mock_divergence, "seed": args.seed}
     with out.open("w") as fh:
         fh.write(json.dumps({
             "record": "manifest",
@@ -125,6 +143,18 @@ def run(args) -> int:
             "started_utc": started,
             "note": args.note,
             "protocol": "Study 0, Testing the Instance Ontology v2.0",
+            "synthetic": args.adapter.lower() == "mock",
+            "seed": args.seed if args.adapter.lower() == "mock" else None,
+            "mock_divergence": args.mock_divergence if args.adapter.lower() == "mock" else None,
+            "temperature": None if args.adapter.lower() == "mock" else 0,
+            "inference_parameters": parameters,
+            "normalization": "collapse whitespace; token means whitespace-delimited word",
+            "model_label_basis": "mock generator" if args.adapter.lower() == "mock" else "requested model identifier; not verified resolved weights",
+            "prompts": [{"id": p["id"], "band": p["band"],
+                         "sha256": hashlib.sha256(p["text"].encode()).hexdigest()}
+                        for p in prompts],
+            "source_sha256": {name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
+                              for name in ("study0_floor.py", "adapters.py")},
         }) + "\n")
 
         for p in prompts:
@@ -137,10 +167,8 @@ def run(args) -> int:
                 except adapters.AdapterError as e:
                     text, err = "", str(e)
                     errors += 1
-                    if errors > args.max_errors:
-                        print(f"\naborting: {errors} errors", file=sys.stderr)
-                        return 3
-                    time.sleep(args.retry_sleep)
+                    if errors <= args.max_errors:
+                        time.sleep(args.retry_sleep)
 
                 n_text = norm(text)
                 if reference is None and err is None:
@@ -169,6 +197,9 @@ def run(args) -> int:
                 fh.flush()
 
                 done += 1
+                if errors > args.max_errors:
+                    print(f"\naborting: {errors} errors (failed call retained)", file=sys.stderr)
+                    return 3
                 if done % 25 == 0 or done == total:
                     print(f"\r{done}/{total} calls", end="", file=sys.stderr)
                 if args.sleep:

@@ -1,6 +1,9 @@
 # Results
 
-Empty by design. Run outputs go here.
+Includes an explicitly synthetic Study 0 harness check: 300 calls per prompt,
+four prompts, mock divergence 0.08 and seed 7. No live-provider results are present.
+See [../VALIDATION.md](../VALIDATION.md), [`floor_mock_summary.json`](floor_mock_summary.json)
+and [`example_floor_mock.jsonl`](example_floor_mock.jsonl).
 
 `.jsonl` and `.csv` files are gitignored so that large raw runs don't bloat the repository. To contribute a result, either commit a summary and link the raw data externally, or open an issue and it can be whitelisted.
 
@@ -19,7 +22,7 @@ A result without these is not reproducible and can't be used:
 
 ## Format
 
-Study 0 writes JSONL: one manifest record, then one record per call.
+Study 0 writes JSONL: one manifest record, then one record per call. Manifests also record seeds, mock settings, requested inference parameters and source/prompt hashes. Aborted runs can be incomplete and are flagged by analysis.
 
 ```json
 {"record":"manifest","adapter":"anthropic","model_label":"...","n_per_prompt":300,
@@ -36,3 +39,12 @@ Full output text is stored only under `--keep-text`. Hashes are enough for the f
 Open a [replication report](../../../issues/new?template=replication.yml).
 
 **Null results are wanted.** The protocol commits to publishing failures with the same prominence as successes, and a repository that only accumulates confirmations is not doing science. If the predictions fail, that is a finding.
+
+## Interpreting the stored example
+
+`floor_exact_match` is modal exact-match probability; `floor_divergence` is
+its complement. Never compare a divergence rate with the exact-match field.
+Modal Wilson intervals are nominal descriptive intervals, not validated
+post-selection coverage. The short-band aggregate combines two prompts.
+The first-reference denominator excludes the observation used to choose that
+reference; undefined intervals are null rather than zero-width bounds.

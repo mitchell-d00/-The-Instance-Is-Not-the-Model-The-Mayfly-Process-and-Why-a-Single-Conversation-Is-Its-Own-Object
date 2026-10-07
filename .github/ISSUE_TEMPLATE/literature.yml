@@ -1,0 +1,47 @@
+name: Literature pointer
+description: Work that anticipates, contradicts, or sharpens a claim here
+title: "[LIT] "
+labels: ["literature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The paper argues without a bibliography — deliberately, for a preprint,
+        and not as a claim that prior work doesn't exist.
+
+        "This was done in 1998" is a welcome message.
+
+  - type: input
+    id: section
+    attributes:
+      label: Which claim
+      placeholder: "Paper §3, the self-conditioning argument"
+    validations:
+      required: true
+
+  - type: textarea
+    id: source
+    attributes:
+      label: The source
+      description: Author, title, year, venue, link or DOI if you have it.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Relation to the claim
+      options:
+        - "Anticipates it — this is not novel"
+        - "Contradicts it"
+        - "Sharpens it — the claim should be stated differently"
+        - "Supports it"
+        - "Adjacent — relevant background the paper should know"
+    validations:
+      required: true
+
+  - type: textarea
+    id: detail
+    attributes:
+      label: What it says
+      description: Enough that someone can judge the relevance without reading the whole source.

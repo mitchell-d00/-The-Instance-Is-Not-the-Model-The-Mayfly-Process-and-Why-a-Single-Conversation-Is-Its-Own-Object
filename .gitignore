@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+results/*.jsonl
+results/*.csv
+!results/example_*.jsonl

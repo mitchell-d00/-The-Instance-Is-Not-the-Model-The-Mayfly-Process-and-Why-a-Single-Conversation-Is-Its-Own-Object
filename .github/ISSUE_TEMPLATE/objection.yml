@@ -1,0 +1,51 @@
+name: Objection to the argument
+description: A flaw, equivocation, or load-bearing error in the paper
+title: "[OBJ] "
+labels: ["objection"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Attack the argument. Specificity beats severity — "§8 conflates X and Y,
+        and here is what breaks" is worth more than "this is confused."
+
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      placeholder: "Paper §5, second paragraph"
+    validations:
+      required: true
+
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim you're objecting to
+      description: Quote it, so we're arguing about the same sentence.
+    validations:
+      required: true
+
+  - type: textarea
+    id: objection
+    attributes:
+      label: The objection
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: If you're right, what follows
+      options:
+        - "A sentence needs fixing"
+        - "A section needs rewriting"
+        - "A central claim fails"
+        - "The framework fails"
+    validations:
+      required: true
+
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested repair
+      description: Optional. If the argument is salvageable, how?
