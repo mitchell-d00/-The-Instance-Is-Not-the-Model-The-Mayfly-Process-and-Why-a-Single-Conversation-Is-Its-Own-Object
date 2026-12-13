@@ -119,7 +119,5 @@ See [CITATION.cff](CITATION.cff), or:
 
 ## License
 
-- **Documents** (`paper/`, `protocol/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — reuse freely with attribution.
-- **Code** (`code/`): [MIT](LICENSE).
+Original project material is available under the [MIT License](LICENSE). Third-party material retains its own notices. See [license scope and retained grants](LICENSE_SCOPE.md).
 
-See [LICENSE](LICENSE) for both.
